@@ -1,0 +1,8 @@
+[
+{
+  "directory": "D:/fly/lvgl/sdl/build",
+  "command": "D:\\msys2\\mingw64\\bin\\gcc.exe   -g -o CMakeFiles\\sdl.dir\\main.c.obj -c D:\\fly\\lvgl\\sdl\\main.c",
+  "file": "D:/fly/lvgl/sdl/main.c",
+  "output": "CMakeFiles/sdl.dir/main.c.obj"
+}
+]

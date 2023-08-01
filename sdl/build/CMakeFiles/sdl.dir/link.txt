@@ -1,0 +1,3 @@
+D:\msys2\mingw64\bin\cmake.exe -E rm -f CMakeFiles\sdl.dir/objects.a
+D:\msys2\mingw64\bin\ar.exe qc CMakeFiles\sdl.dir/objects.a @CMakeFiles\sdl.dir\objects1.rsp
+D:\msys2\mingw64\bin\gcc.exe -g -Wl,--whole-archive CMakeFiles\sdl.dir/objects.a -Wl,--no-whole-archive -o sdl.exe -Wl,--out-implib,libsdl.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\sdl.dir\linkLibs.rsp
