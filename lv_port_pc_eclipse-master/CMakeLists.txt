@@ -17,7 +17,7 @@ include_directories(${SDL2_INCLUDE_DIRS})
 add_subdirectory(lvgl)
 add_executable(main main.c mouse_cursor_icon.c ${SOURCES} ${INCLUDES})
 add_compile_definitions(LV_CONF_INCLUDE_SIMPLE)
-target_link_libraries(main PRIVATE lvgl lvgl::examples lvgl::demos ${SDL2_LIBRARIES})
+target_link_libraries(main PRIVATE lvgl lvgl::examples lvgl::demos SDL2)
 add_custom_target (run COMMAND ${EXECUTABLE_OUTPUT_PATH}/main)
 
 target_compile_options(lvgl PRIVATE -Werror -Werror=float-conversion)

@@ -19,7 +19,7 @@
 #include "lvgl/src/dev/sdl/lv_sdl_mousewheel.h"
 #include "lvgl/src/dev/sdl/lv_sdl_keyboard.h"
 #include <pthread.h>
-
+#include <stdio.h>
 /*********************
  *      DEFINES
  *********************/
@@ -68,23 +68,30 @@ static lv_disp_t * hal_init(lv_coord_t w, lv_coord_t h);
 
 int main(int argc, char **argv)
 {
-  (void)argc; /*Unused*/
-  (void)argv; /*Unused*/
+    (void)argc; /*Unused*/
+    (void)argv; /*Unused*/
 
-  /*Initialize LVGL*/
-   lv_init();
-  hal_init(800, 480);
+    /*Initialize LVGL*/
+    lv_init();
+    hal_init(800, 480);
 
-  lv_demo_widgets();
+    // lv_demo_widgets();
+    // lv_demo_benchmark(LV_DEMO_BENCHMARK_MODE_RENDER_AND_DRIVER);
+    // lv_demo_flex_layout();
+    // lv_demo_keypad_encoder();
+    // lv_demo_multilang();
+    // lv_demo_music();
+    // lv_demo_stress();
+    // lv_demo_transform();
+    printf("xx\n");
+    while(1) {
+        /* Periodically call the lv_task handler.
+        * It could be done in a timer interrupt or an OS task too.*/
+        lv_timer_handler();
+        usleep(1 * 1000);
+    }
 
-  while(1) {
-      /* Periodically call the lv_task handler.
-       * It could be done in a timer interrupt or an OS task too.*/
-      lv_timer_handler();
-      usleep(1 * 1000);
-  }
-
-  return 0;
+    return 0;
 }
 
 /**********************
@@ -98,21 +105,21 @@ int main(int argc, char **argv)
 static lv_disp_t * hal_init(lv_coord_t w, lv_coord_t h)
 {
 
-  lv_disp_t * disp = lv_sdl_window_create(w, h);
-  lv_indev_t * mouse = lv_sdl_mouse_create();
-  lv_indev_set_group(mouse, lv_group_get_default());
-  lv_indev_set_disp(mouse, disp);
+    lv_disp_t * disp = lv_sdl_window_create(w, h);
+    lv_indev_t * mouse = lv_sdl_mouse_create();
+    lv_indev_set_group(mouse, lv_group_get_default());
+    lv_indev_set_disp(mouse, disp);
 
-  LV_IMG_DECLARE(mouse_cursor_icon); /*Declare the image file.*/
-  lv_obj_t * cursor_obj;
-  cursor_obj = lv_img_create(lv_scr_act()); /*Create an image object for the cursor */
-  lv_img_set_src(cursor_obj, &mouse_cursor_icon);           /*Set the image source*/
-  lv_indev_set_cursor(mouse, cursor_obj);             /*Connect the image  object to the driver*/
+    LV_IMG_DECLARE(mouse_cursor_icon); /*Declare the image file.*/
+    lv_obj_t * cursor_obj;
+    cursor_obj = lv_img_create(lv_scr_act()); /*Create an image object for the cursor */
+    lv_img_set_src(cursor_obj, &mouse_cursor_icon);           /*Set the image source*/
+    lv_indev_set_cursor(mouse, cursor_obj);             /*Connect the image  object to the driver*/
 
-  lv_indev_t * mousewheel = lv_sdl_mousewheel_create();
-  lv_indev_set_disp(mousewheel, disp);
+    lv_indev_t * mousewheel = lv_sdl_mousewheel_create();
+    lv_indev_set_disp(mousewheel, disp);
 
-  lv_indev_t * keyboard = lv_sdl_keyboard_create();
-  lv_indev_set_disp(keyboard, disp);
-  return disp;
+    lv_indev_t * keyboard = lv_sdl_keyboard_create();
+    lv_indev_set_disp(keyboard, disp);
+    return disp;
 }
