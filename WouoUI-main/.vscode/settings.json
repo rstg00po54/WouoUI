@@ -1,0 +1,12 @@
+{
+    "cmake.sourceDirectory": "D:/fly/lvgl_sdl/WouoUI-main/Third-party-design/Emulator",
+    "files.associations": {
+        "array": "cpp",
+        "deque": "cpp",
+        "string": "cpp",
+        "unordered_map": "cpp",
+        "vector": "cpp",
+        "string_view": "cpp",
+        "initializer_list": "cpp"
+    }
+}

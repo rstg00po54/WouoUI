@@ -6,7 +6,7 @@
 #include "SDL.h"
 #include "SDL_video.h"
 #include <assert.h>
-
+#include <monitor.h>
 //#define HEIGHT (64)
 //#define WIDTH 128
 
@@ -167,11 +167,11 @@ static const u8x8_display_info_t u8x8_sdl_128x64_info =
   /* data_setup_time_ns = */ 0,
   /* write_pulse_width_ns = */ 0,
   /* tile_width = */ 16,
-  /* tile_hight = */ 8,
+  /* tile_hight = */ LV_VER_RES_MAX/8,
   /* default_x_offset = */ 0,
   /* flipmode_x_offset = */ 0,
   /* pixel_width = */ 128,
-  /* pixel_height = */ 64
+  /* pixel_height = */ LV_VER_RES_MAX
 };
 
 static const u8x8_display_info_t u8x8_sdl_240x160_info =
@@ -263,7 +263,7 @@ uint8_t u8x8_d_sdl_128x64(u8x8_t *u8g2, uint8_t msg, uint8_t arg_int, void *arg_
   {
     case U8X8_MSG_DISPLAY_SETUP_MEMORY:
       u8x8_d_helper_display_setup_memory(u8g2, &u8x8_sdl_128x64_info);
-      u8g_sdl_init(128, 64);
+      u8g_sdl_init(128, LV_VER_RES_MAX);
       break;
     case U8X8_MSG_DISPLAY_INIT:
       u8x8_d_helper_display_init(u8g2);
@@ -365,10 +365,10 @@ void u8x8_Setup_SDL_128x64(u8x8_t *u8x8)
 void u8g2_SetupBuffer_SDL_128x64(u8g2_t *u8g2, const u8g2_cb_t *u8g2_cb)
 {
   
-  static uint8_t buf[128*8];
+  static uint8_t buf[128*LV_VER_RES_MAX/8];
   
   u8x8_Setup_SDL_128x64(u8g2_GetU8x8(u8g2));
-  u8g2_SetupBuffer(u8g2, buf, 8, u8g2_ll_hvline_vertical_top_lsb, u8g2_cb);
+  u8g2_SetupBuffer(u8g2, buf, LV_VER_RES_MAX/8, u8g2_ll_hvline_vertical_top_lsb, u8g2_cb);
 }
 
 

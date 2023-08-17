@@ -52,7 +52,8 @@
 
 #include <U8g2lib.h>
 #include <Wire.h>
-
+#include <cmath>
+#include <monitor.h>
 #define   SCL   PB6
 #define   SDA   PB7
 #define   RST   U8X8_PIN_NONE
@@ -252,7 +253,7 @@ M_SELECT about_menu[]
 /************************************* 页面变量 *************************************/
 
 //OLED变量
-#define   DISP_H              64    //屏幕高度
+#define   DISP_H              128    //屏幕高度
 #define   DISP_W              128   //屏幕宽度
 uint8_t   *buf_ptr;                 //指向屏幕缓冲的指针
 uint16_t  buf_len;                  //缓冲长度
@@ -1292,6 +1293,7 @@ void loop()
 {
   btn_scan();
   ui_proc();
+  monitor_buffer_flush(buf_ptr);
 }
 
 

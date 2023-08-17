@@ -131,7 +131,7 @@ void monitor_buffer_flush(uint8_t *buf)
     int x=0;
     int y=0;
     int i;
-    for(y=0;y<8;y++)
+    for(y=0;y<LV_VER_RES_MAX/8;y++)
     {
         for(x=0;x<128;x++)
         {
@@ -142,15 +142,20 @@ void monitor_buffer_flush(uint8_t *buf)
                 if(buf[128*y+x]&(1<<i))
                 {
                     // monitor_flush(x, y*8+i, 0);
-                    c = 0xff000000;
+                    c = 0xff0000ff;
+                    // printf("1");
                 }else{
-                    c = 0xffffffff;
+                    c = 0xffffff00;
+                    // printf("0");
                     // monitor_flush(x, y*8+i, 3);
                 }
                 monitor.tft_fb[(y*8+i) * LV_HOR_RES_MAX + x] = c;
+                // printf("line %d\n", y*8+i);
             }
         }
+                // printf("\n");
     }
+    monitor.sdl_refr_qry = true;
 
 }
 

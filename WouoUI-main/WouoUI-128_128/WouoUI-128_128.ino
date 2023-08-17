@@ -52,7 +52,8 @@
 
 #include <U8g2lib.h>
 #include <SPI.h>
-
+#include <cmath>
+#include <monitor.h>
 #define   SCL   PA5
 #define   SDA   PA7
 #define   RES   U8X8_PIN_NONE
@@ -1738,6 +1739,8 @@ void loop()
 {
   btn_scan();
   ui_proc();
+  monitor_buffer_flush(buf_ptr);
+
 }
 
 
