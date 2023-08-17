@@ -44,6 +44,7 @@ void u8g2_ClearBuffer(u8g2_t *u8g2)
   cnt *= u8g2->tile_buf_height;
   cnt *= 8;
   memset(u8g2->tile_buf_ptr, 0, cnt);
+//   printf("%s buffer %p\n", __func__, u8g2->tile_buf_ptr);
 }
 
 /*============================================*/

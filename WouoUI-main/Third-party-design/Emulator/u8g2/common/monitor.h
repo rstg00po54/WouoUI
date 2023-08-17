@@ -9,26 +9,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-/*********************
- *      INCLUDES
- *********************/
-#ifndef LV_DRV_NO_CONF
-#ifdef LV_CONF_INCLUDE_SIMPLE
-#include "lv_drv_conf.h"
-#else
-#include "../../lv_drv_conf.h"
-#endif
-#endif
-
-#if USE_MONITOR
-
-#ifdef LV_LVGL_H_INCLUDE_SIMPLE
-#include "lvgl.h"
-#else
-#include "lvgl/lvgl.h"
-#endif
-
+// #include <SDL2/SDL.h>
+#include <stdint.h>
 /*********************
  *      DEFINES
  *********************/
@@ -36,13 +18,16 @@ extern "C" {
 /**********************
  *      TYPEDEFS
  **********************/
-
+typedef int32_t Sint32;
+typedef uint32_t Uint32;
 /**********************
  * GLOBAL PROTOTYPES
  **********************/
 void monitor_init(void);
-void monitor_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p);
-void monitor_flush2(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p);
+void monitor_flush(Sint32 x, Sint32 y, Uint32 h);
+void monitor_buffer_flush(uint8_t *buf);
+// void monitor_flush(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p);
+// void monitor_flush2(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t * color_p);
 
 /**********************
  *      MACROS
@@ -53,5 +38,3 @@ void monitor_flush2(lv_disp_drv_t * disp_drv, const lv_area_t * area, lv_color_t
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-
-#endif /* MONITOR_H */

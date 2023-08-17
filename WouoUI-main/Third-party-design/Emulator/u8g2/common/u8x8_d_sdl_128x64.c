@@ -22,25 +22,30 @@ static void u8g_sdl_set_pixel(int x, int y, int idx)
   Uint32  *ptr;
   Uint32 offset;
   int i, j;
+//   printf("%s x %d, y %d, color 0x%x\n",__func__,x,y,idx);
+//   if ( y >= u8g_sdl_height )
+//     return;
+//   if ( y < 0 )
+//     return;
+//   if ( x >= u8g_sdl_width )
+//     return;
+//   if ( x < 0 )
+//     return;
   
-  if ( y >= u8g_sdl_height )
-    return;
-  if ( y < 0 )
-    return;
-  if ( x >= u8g_sdl_width )
-    return;
-  if ( x < 0 )
-    return;
-  
+  int width = 800;
+  int BytesPerPixel = 4;
+//   printf("x = %d, y = %d, idx = %d\n", x, y, idx);
+//   SDL_UpdatePos(u8g_sdl_screen, x, y, idx);
   for( i = 0; i < u8g_sdl_multiple; i++ )
     for( j = 0; j < u8g_sdl_multiple; j++ )
     {
       offset = 
-	(y * u8g_sdl_multiple + j) * u8g_sdl_screen->w * u8g_sdl_screen->format->BytesPerPixel + 
-	(x * u8g_sdl_multiple + i) * u8g_sdl_screen->format->BytesPerPixel;
-      assert( offset < (Uint32)(u8g_sdl_screen->w * u8g_sdl_screen->h * u8g_sdl_screen->format->BytesPerPixel) );
-      ptr = u8g_sdl_screen->pixels + offset;
-      *ptr = u8g_sdl_color[idx];
+	(y * u8g_sdl_multiple + j) * width * BytesPerPixel + 
+	(x * u8g_sdl_multiple + i) * BytesPerPixel;
+    //   assert( offset < (Uint32)(u8g_sdl_screen->w * u8g_sdl_screen->h * u8g_sdl_screen->format->BytesPerPixel) );
+    //   ptr = u8g_sdl_screen->pixels + offset;
+    //   *ptr = u8g_sdl_color[idx];
+        // printf("offset = %d, c = %d\n", offset, idx);
     }
 }
 
@@ -87,29 +92,32 @@ static void u8g_sdl_init(int width, int height)
   u8g_sdl_height = height;
   u8g_sdl_width = width;
   
-  
-  if (SDL_Init(SDL_INIT_VIDEO) != 0) 
-  {
-    printf("Unable to initialize SDL:  %s\n", SDL_GetError());
-    exit(1);
-  }
+  printf("xxx\n");
+//   if (SDL_Init(SDL_INIT_VIDEO) != 0) 
+//   {
+//     printf("Unable to initialize SDL:  %s\n", SDL_GetError());
+//     exit(1);
+//   }
   
   /* http://www.libsdl.org/cgi/docwiki.cgi/SDL_SetVideoMode */
-  u8g_sdl_screen = SDL_SetVideoMode(u8g_sdl_width*u8g_sdl_multiple,u8g_sdl_height*u8g_sdl_multiple,32,SDL_SWSURFACE|SDL_ANYFORMAT);
-  if ( u8g_sdl_screen == NULL ) 
-  {
-    printf("Couldn't set video mode: %s\n", SDL_GetError());
-    exit(1);
-  }
+//   u8g_sdl_screen = SDL_SetVideoMode(u8g_sdl_width*u8g_sdl_multiple,u8g_sdl_height*u8g_sdl_multiple,32,SDL_SWSURFACE);
+//   if ( u8g_sdl_screen == NULL ) 
+//   {
+//     printf("Couldn't set video mode: %s\n", SDL_GetError());
+//     exit(1);
+//   }
   //printf("%d bits-per-pixel mode\n", u8g_sdl_screen->format->BitsPerPixel);
   //printf("%d bytes-per-pixel mode\n", u8g_sdl_screen->format->BytesPerPixel);
   
-  u8g_sdl_color[0] = SDL_MapRGB( u8g_sdl_screen->format, 0, 0, 0 );
-  u8g_sdl_color[1] = SDL_MapRGB( u8g_sdl_screen->format, W(100, 50), W(255,50), 0 );
-  u8g_sdl_color[2] = SDL_MapRGB( u8g_sdl_screen->format, W(100, 80), W(255,80), 0 );
-  u8g_sdl_color[3] = SDL_MapRGB( u8g_sdl_screen->format, 100, 255, 0 );
-
-  u8g_sdl_color[4] = SDL_MapRGB( u8g_sdl_screen->format, 30, 30, 30 );
+//   u8g_sdl_color[0] = SDL_MapRGB( u8g_sdl_screen->format, 0, 0, 0 );
+//   u8g_sdl_color[1] = SDL_MapRGB( u8g_sdl_screen->format, W(100, 50), W(255,50), 0 );
+//   u8g_sdl_color[2] = SDL_MapRGB( u8g_sdl_screen->format, W(100, 80), W(255,80), 0 );
+//   u8g_sdl_color[3] = SDL_MapRGB( u8g_sdl_screen->format, 100, 255, 0 );
+  u8g_sdl_color[0] = 0;
+  u8g_sdl_color[1] = 0xff0000;
+  u8g_sdl_color[2] = 0x00ff00;
+  u8g_sdl_color[3] = 0x0000ff;
+//   u8g_sdl_color[4] = SDL_MapRGB( u8g_sdl_screen->format, 30, 30, 30 );
 
   /*
   u8g_sdl_set_pixel(0,0);
@@ -119,7 +127,8 @@ static void u8g_sdl_init(int width, int height)
 
   /* update all */
   /* http://www.libsdl.org/cgi/docwiki.cgi/SDL_UpdateRect */
-  SDL_UpdateRect(u8g_sdl_screen, 0,0,0,0);
+//   SDL_UpdateRect(u8g_sdl_screen, 0,0,u8g_sdl_width,height);
+  monitor_init();
 
   atexit(SDL_Quit);
   return;
@@ -283,7 +292,7 @@ uint8_t u8x8_d_sdl_128x64(u8x8_t *u8g2, uint8_t msg, uint8_t arg_int, void *arg_
 
       /* update all */
       /* http://www.libsdl.org/cgi/docwiki.cgi/SDL_UpdateRect */
-      SDL_UpdateRect(u8g_sdl_screen, 0,0,0,0);
+    //   SDL_UpdateRect(ptr, 0,0,0,100);
       
       break;
     default:
@@ -329,7 +338,7 @@ uint8_t u8x8_d_sdl_240x160(u8x8_t *u8g2, uint8_t msg, uint8_t arg_int, void *arg
 
       /* update all */
       /* http://www.libsdl.org/cgi/docwiki.cgi/SDL_UpdateRect */
-      SDL_UpdateRect(u8g_sdl_screen, 0,0,0,0);
+    //   SDL_UpdateRect(u8g_sdl_screen, 0,0,0,0);
       
       break;
     default:

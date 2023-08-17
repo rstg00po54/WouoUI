@@ -52,7 +52,8 @@
 
 #include <U8g2lib.h>
 #include <Wire.h>
-
+#include <cmath>
+#include <monitor.h>
 #define   SCL   PB6
 #define   SDA   PB7
 #define   RST   U8X8_PIN_NONE
@@ -1318,7 +1319,7 @@ void sleep_proc()
   while (ui.sleep)
   {
     //睡眠时循环执行的函数
-
+    SDL_Delay(5);
     //睡眠时需要扫描旋钮才能退出睡眠
     btn_scan();
 
@@ -1614,8 +1615,10 @@ void setup()
 
 void loop() 
 {
-  btn_scan();
-  ui_proc();
+    btn_scan();
+    ui_proc();
+    monitor_buffer_flush(buf_ptr);
+
 }
 
 
